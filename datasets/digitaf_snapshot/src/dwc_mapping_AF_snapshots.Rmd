@@ -269,7 +269,7 @@ creators <- list(
   ),
   list(
     title = "Yolan Bosteels",
-    email = "yolan.bosteels@UGent.be",
+    email = "yolan.bosteels@inbo.be",
     organization = "Independent researcher, Ghent",
     first_name = "Yolan",
     last_name = "Bosteels",
@@ -336,8 +336,16 @@ creators <- list(
     email = "p.gamarra@lasallecampus.es",
     organization = "Centro Superior de Estudios Universitarios La Salle (UAM)",
     first_name = "Purificación",
-    last_name = "Gamarra",
+    last_name = "",
     orcid = "0000-0002-7045-7888"
+  ),
+  list(
+    title = "Giulio Gardini",
+    email = "giulioamedeogardini@gmail.com",
+    organization = "Instituto di Zoologia del'Università di Genova, Italia",
+    first_name = "Giulio",
+    last_name = "Gardini",
+    orcid = "0000-0001-6366-2827"
   ),
   list(
     title = "José D. Gilgado",
@@ -360,7 +368,7 @@ creators <- list(
     email = "outere@ucm.es",
     organization = "Centro Superior de Estudios Universitarios La Salle (UAM)",
     first_name = "Raimundo",
-    last_name = "Outerolo",
+    last_name = "Outerelo",
     orcid = NA_character_
   ),
   list(
@@ -468,8 +476,8 @@ creators <- list(
     orcid = "0000-0003-1848-9230"
   ),
   list(
-    title = "Jakub Houska",
-    email = "jakub.houska@vukoz.cz",
+    title = "Jakub Houška",
+    email = "houskaj@af.czu.cz",
     organization = "Department of Landscape Ecology, Landscape Research Institute, Brno",
     first_name = "Jakub",
     last_name = "Houska",
@@ -514,14 +522,6 @@ creators <- list(
     first_name = "Magdaléna",
     last_name = "Vaňková",
     orcid = NA_character_
-  ),
-  list(
-    title = "Giulio Gardini",
-    email = "giulioamedeogardini@gmail.com",
-    organization = "Instituto di Zoologia del'Università di Genova, Italia",
-    first_name = "Giulio",
-    last_name = "Gardini",
-    orcid = "0000-0001-6366-2827"
   ),
   list(
     title = "Kris Verheyen",
