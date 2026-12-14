@@ -335,8 +335,8 @@ creators <- list(
     title = "Purificación Gamarra",
     email = "p.gamarra@lasallecampus.es",
     organization = "Centro Superior de Estudios Universitarios La Salle (UAM)",
-    first_name = "Purificación",
-    last_name = "",
+    first_name = NA_character_,
+    last_name = "Purificación",
     orcid = "0000-0002-7045-7888"
   ),
   list(
