@@ -614,7 +614,7 @@ references <- list(list(NA)) # Add references to articles using the data
 project_title <- "DIGItal Tools to boost AgroForestry (DigitAF)"
 project_personnel <- purrr::keep(creators, ~ .x$title %in% c("Pieter De Frenne", "Kris Verheyen", "Jari Vandendriessche"))
 project_abstract <- "Combining trees with crops or livestock on the same land has the potential to mitigate climate change. As a resilient agricultural practice, agroforestry (AF) can sequester carbon, preserve biodiversity and contribute to food security by diversifying agricultural production. The EU-funded DIGITAF project will promote AF systems. Specifically, it will co-develop digital tools tailored to the needs and concerns of AF target groups, including policy actors, practitioners and actors involved in the AF value chain. The project will implement six Living Labs in different countries to ensure an end-user-centred multi-actor approach. Bringing together 25 partners from 20 countries, DIGITAF will cover the entire AF value chain. It will contribute to farm sustainability, climate change mitigation, biodiversity preservation and soil conservation."
-funding <- "Grant	agreement	no. 101059794, co-funded	by	the	European	Commission and the	European	Research	Agency,	within	the	Horizon	Europe	programme"
+funding <- "Grant agreement no. 101059794, co-funded by the European Commission and the European Research Agency, within the Horizon Europe programme"
 study_area_description <- "Europe"
 design_description <- "Work package 3: Task 3.3: Co-develop, apply and verify a tool to quantify the biodiversity impact of agroforestry
 
