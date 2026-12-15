@@ -761,7 +761,7 @@ occurrence <-
       NA_character_,
       organismQuantityType
       ),
-    occurrenceStatus = "present",
+    occurrenceStatus = "Detected",
     eventID = .data$event_id, 
     scientificName = .data$Spec,
     kingdom = dplyr::if_else(.data$group == "plants", "Plantae", "Animalia")
