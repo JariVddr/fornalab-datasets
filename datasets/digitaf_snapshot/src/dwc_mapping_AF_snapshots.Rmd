@@ -733,8 +733,8 @@ occurrence <-
     identifiedBy = .data$Det,
     lifeStage = dplyr::recode_values(
       .data$Stage,
-      "Ad" ~ "adult",
-      "Juv" ~ "juvenile"
+      "Ad" ~ "Adult",
+      "Juv" ~ "Juvenile"
       ),
     sex = dplyr::recode_values(
       .data$Sex,
