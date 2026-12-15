@@ -707,6 +707,7 @@ event <- dplyr::bind_rows(
     rightsHolder = publisher,
     datasetID = dataset_id,
     institutionCode = "UGENT",
+    institutionID = "https://ror.org/00cv9y106",
     datasetName = title,
     habitat = "agricultural landscape",
     geodeticDatum = "EPSG:4326",
