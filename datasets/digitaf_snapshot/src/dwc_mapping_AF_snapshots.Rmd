@@ -188,6 +188,21 @@ data <- dplyr::bind_rows(pitfalls, pantraps, ledbuckets, transects, quadrats, au
 data
 ```
 
+## Clean scientific names
+
+```{r}
+data <-
+  data |>
+  dplyr::mutate(
+    # remove " indet." from names
+    Spec = gsub(" indet\\.$", "", Spec),
+    # Remove "spec. 1", "spec. 2", etc. from names
+    Spec = gsub(" spec\\. [0-9]+$", "", Spec),
+    # Remove "spec." from names
+    Spec = gsub(" spec\\.$", "", Spec)
+  )
+```
+
 # Prepare metadata
 
 ```{r basic metadata}
