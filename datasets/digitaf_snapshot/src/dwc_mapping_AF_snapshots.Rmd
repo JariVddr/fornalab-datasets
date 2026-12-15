@@ -537,7 +537,7 @@ contact <- purrr::keep(creators, ~ .x$title == "Jari Vandendriessche")
 keywords <- c("hedgerows", "silvoarable", "silvopastoral", "landscape", "agroecology", "beetles", "spiders", "ants", "lepidoptera", "bees", "wasps", "flies", "plants", "birds", "bats")
 begin_date <-  min(data$Date)
 end_date <- max(data$Date)
-geographic_description <- "Flemish cereal fields"
+geographic_description <- "European cereal fields"
 
 taxonomic_coverage <-
   data.frame(
