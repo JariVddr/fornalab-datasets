@@ -748,7 +748,7 @@ occurrence <-
         .data$Method_txt %in% c("10m² quadrat", "led bucket") | 
           (.data$Method_txt == "15' transect" & !.data$group %in% c("bees", "wasps", "hoverflies")),
         "HumanObservation",
-        "materialSample"
+        "preservedSpecimen"
       )
     ),
     occurrenceID = .data$occurrenceID, 
