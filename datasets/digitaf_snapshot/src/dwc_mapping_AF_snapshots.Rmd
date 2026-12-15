@@ -534,8 +534,7 @@ creators <- list(
 )
 metadata_provider <- purrr::keep(creators, ~ .x$title %in% c("Jari Vandendriessche"))
 contact <- purrr::keep(creators, ~ .x$title == "Jari Vandendriessche")
-keywords <- c("biodiversity", "hedgerows", "Silvoarable", "Silvopastoral", "landscape", 
-              "beetles", "spiders", "ants", "lepidoptera", "bees", "wasps", "flies", "plants", "birds", "bats")
+keywords <- c("hedgerows", "silvoarable", "silvopastoral", "landscape", "agroecology", "beetles", "spiders", "ants", "lepidoptera", "bees", "wasps", "flies", "plants", "birds", "bats")
 begin_date <-  min(data$Date)
 end_date <- max(data$Date)
 geographic_description <- "Flemish cereal fields"
