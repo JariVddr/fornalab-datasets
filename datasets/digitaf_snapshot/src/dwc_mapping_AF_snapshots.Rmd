@@ -171,7 +171,7 @@ audiomoth_bats <- audiomoth_bats_raw |>
 ## Create ID's and join data frames
 
 ```{r}
-my_data <- dplyr::bind_rows(pitfalls, pantraps, ledbuckets, transects, quadrats, audiomoth_other, audiomoth_birds, audiomoth_bats) |>
+data <- dplyr::bind_rows(pitfalls, pantraps, ledbuckets, transects, quadrats, audiomoth_other, audiomoth_birds, audiomoth_bats) |>
   dplyr::rename(
     "Date" = date,
     "LAT" = lat,
@@ -187,7 +187,7 @@ my_data <- dplyr::bind_rows(pitfalls, pantraps, ledbuckets, transects, quadrats,
     # plot_id = paste("DIGITAF_SNAPSHOT", "PLOT", Loc, Type, sep = ":"),
     event_id = paste("DIGITAF_SNAPSHOT", "SAMPLE", country, Loc, Type, Method_txt, Sampletime, sep = ":")
   )
-my_data
+data
 ```
 
 # Prepare metadata
@@ -536,8 +536,8 @@ metadata_provider <- purrr::keep(creators, ~ .x$title %in% c("Jari Vandendriessc
 contact <- purrr::keep(creators, ~ .x$title == "Jari Vandendriessche")
 keywords <- c("biodiversity", "hedgerows", "Silvoarable", "Silvopastoral", "landscape", 
               "beetles", "spiders", "ants", "lepidoptera", "bees", "wasps", "flies", "plants", "birds", "bats")
-begin_date <-  min(my_data$Date)
-end_date <- max(my_data$Date)
+begin_date <-  min(data$Date)
+end_date <- max(data$Date)
 geographic_description <- "Flemish cereal fields"
 
 taxonomic_coverage <-
@@ -638,7 +638,7 @@ logo<- "https://digitaf.eu/wp-content/uploads/2022/10/logoDigitAF_HR.png"
 ## Darwin core event
 
 ```{r event}
-event_location <- my_data |>
+event_location <- data |>
   dplyr::filter(!is.na(Spec)) |> 
   dplyr::mutate(
     .keep = "none",
@@ -647,7 +647,7 @@ event_location <- my_data |>
     samplingProtocol = NA_character_,
     samplingEffort = NA_character_,
     country = .data$country)
-#event_plot <- my_data |>
+#event_plot <- data |>
 #  dplyr::filter(!is.na(Spec)) |> 
 #  dplyr::mutate(
 #    .keep = "none",
@@ -655,7 +655,7 @@ event_location <- my_data |>
 #    parentEventID = location_id,
 #    samplingProtocol = NA_character_,
 #    samplingEffort = NA_character_)
-event_sample <- my_data |>
+event_sample <- data |>
   dplyr::filter(!is.na(Spec)) |> 
   dplyr::mutate(
     .keep = "none",
@@ -700,7 +700,7 @@ event <- dplyr::bind_rows(
 
 ```{r occurrence}
 occurrence <-      
-  my_data |> 
+  data |> 
   dplyr::filter(!is.na(Spec)) |> 
   dplyr::mutate(
     .keep = "none",
