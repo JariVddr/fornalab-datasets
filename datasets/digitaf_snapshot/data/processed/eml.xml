@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:stmml="http://www.xml-cml.org/schema/stmml-1.2" packageId="d21bfc13-1515-4a9f-b90d-a92bed3f32bb" system="uuid" xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0 https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd">
+<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:stmml="http://www.xml-cml.org/schema/stmml-1.2" packageId="856aef66-065c-4d30-84ea-e1aa232b0ba5" system="uuid" xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0 https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd">
   <dataset>
     <shortName>DIGITAF_SNAPSHOTS</shortName>
     <title>DIGITAF - Biodiversity snapshots across European agroforestry systems</title>
@@ -70,7 +70,7 @@
         <surName>Bosteels</surName>
       </individualName>
       <organizationName>Independent researcher, Ghent</organizationName>
-      <electronicMailAddress>yolan.bosteels@UGent.be</electronicMailAddress>
+      <electronicMailAddress>yolan.bosteels@inbo.be</electronicMailAddress>
     </creator>
     <creator>
       <individualName>
@@ -132,12 +132,20 @@
     </creator>
     <creator>
       <individualName>
-        <givenName>Purificación</givenName>
-        <surName>Gamarra</surName>
+        <surName>Purificación</surName>
       </individualName>
       <organizationName>Centro Superior de Estudios Universitarios La Salle (UAM)</organizationName>
       <electronicMailAddress>p.gamarra@lasallecampus.es</electronicMailAddress>
       <userId directory="https://orcid.org/">0000-0002-7045-7888</userId>
+    </creator>
+    <creator>
+      <individualName>
+        <givenName>Giulio</givenName>
+        <surName>Gardini</surName>
+      </individualName>
+      <organizationName>Instituto di Zoologia del'Università di Genova, Italia</organizationName>
+      <electronicMailAddress>giulioamedeogardini@gmail.com</electronicMailAddress>
+      <userId directory="https://orcid.org/">0000-0001-6366-2827</userId>
     </creator>
     <creator>
       <individualName>
@@ -159,7 +167,7 @@
     <creator>
       <individualName>
         <givenName>Raimundo</givenName>
-        <surName>Outerolo</surName>
+        <surName>Outerelo</surName>
       </individualName>
       <organizationName>Centro Superior de Estudios Universitarios La Salle (UAM)</organizationName>
       <electronicMailAddress>outere@ucm.es</electronicMailAddress>
@@ -283,7 +291,7 @@
         <surName>Houska</surName>
       </individualName>
       <organizationName>Department of Landscape Ecology, Landscape Research Institute, Brno</organizationName>
-      <electronicMailAddress>jakub.houska@vukoz.cz</electronicMailAddress>
+      <electronicMailAddress>houskaj@af.czu.cz</electronicMailAddress>
       <userId directory="https://orcid.org/">0000-0003-2163-4486</userId>
     </creator>
     <creator>
@@ -332,12 +340,12 @@
     </creator>
     <creator>
       <individualName>
-        <givenName>Giulio</givenName>
-        <surName>Gardini</surName>
+        <givenName>Sanne</givenName>
+        <surName>Govaert</surName>
       </individualName>
-      <organizationName>Instituto di Zoologia del'Università di Genova, Italia</organizationName>
-      <electronicMailAddress>giulioamedeogardini@gmail.com</electronicMailAddress>
-      <userId directory="https://orcid.org/">0000-0001-6366-2827</userId>
+      <organizationName>Research Institute for Nature and Forest</organizationName>
+      <electronicMailAddress>sanne.govaert@ugent.be</electronicMailAddress>
+      <userId directory="https://orcid.org/">0000-0002-8939-1305</userId>
     </creator>
     <creator>
       <individualName>
@@ -360,18 +368,18 @@
     <abstract>
       <para>DIGITAF_SNAPSHOTS is a sampling event dataset published by Ghent University. It contains information on an exhaustive sampling event in 30+ agroforestry fields (and paired treeless monoculture controls) in Portugal (Alentejo: 6), France (Occitany: 6), Belgium (East-Flanders: 5 and Brabant Wallon: 2), Czechia (Moravia: 3 and Bohemia: 3) and the United Kigndom (Cambridheshire: 6). In each field, two plots were established: for the agroforestry field one in the tree row element (tree) and one in a treeless alley (field), for the tree less control fields, plots were located more randomly on simila distances (crtl). Fields were selected along a gradient of landscape composition across the locally available palette of landscapes. The dataset includes information on a biodiversity balance sampled as a snapshot with high taxonomic resolution. Mentioned groups were identified by any of our co-authors (unless otherwise indicated) to high taxonomic resolution (generally species level). Methods applied incorporated (i) 2 pooled pitfall traps (7 days, Ø 9cm, d 11cm, autoantifreeze dilution) for especially ground-dwelling arthropods, (ii) a transect walk (50m, 15') along the plot for lepidoptera and flower-visting bees, wasps, hoverflies and beetles, (iii) a vegetation quadrat of 10m² (2x5 or 1x10, depending on margin width) for plants, (iv) a triplet of UV-colored pan traps (2 days, Ø 11cm, d 7cm, blue, white and yellow) for flying arthropodes, (v) led buckets deployed for nocturnally active insects (30 LEDs, 395-405nm) and (vi) AudioMoth deployment from 0.5h before sundown to 0.5h after sunrise for bats (48h, 55s per 1', with trigger, 0-125 kHz) and from 2h before sundown to 3.5h after sunrise for birds (48h, 1' per 3', 0-24kHz). Audiofiles were processed with BTO acoustic pipeline and the BirdNET analyzer with manual verification afterwards. Acoustically retrieved data are presented in presence-absence (under one date, better resolution data can be requested), plant data in cover percentage and all other data in number of individuals caught. A metadata-file with parcel specifications will be published with the Zenodo-records of this dataset and can be requested through our contacts. With the same records, we will also publish the validated activity-based dataset for bats.</para>
       <para>We have released this dataset under a Creative Commons waiver. If you have any questions regarding this dataset, don't hesitate to contact us via the contact information provided in the metadata.</para>
-      <para>This sampling took place in the framework of the DIGItal Tools to help AgroForestry (&lt;a href="https://digitaf.eu/"&gt;DigitAF&lt;/a&gt;) project (grant	agreement	no. 101059794), co-funded	by	the	European	Commission and the	European	Research	Agency,	within	the	Horizon	Europe	programme. This dataset was published with technical support provided by the Research Institute for Nature and Forest (INBO). We thank Jef Hendrix for verifying some hoverfly specimens.</para>
+      <para>This sampling took place in the framework of the DIGItal Tools to help AgroForestry (&lt;ulink url='https://digitaf.eu/'&gt;DigitAF&lt;/ulink&gt;) project (grant	agreement	no. 101059794), co-funded	by	the	European	Commission and the	European	Research	Agency,	within	the	Horizon	Europe	programme. This dataset was published with technical support provided by the Research Institute for Nature and Forest (INBO). We thank Jef Hendrix for verifying some hoverfly specimens.</para>
     </abstract>
     <keywordSet>
       <keyword>Samplingevent</keyword>
       <keywordThesaurus>GBIF Dataset Type Vocabulary: http://rs.gbif.org/vocabulary/gbif/dataset_type_2015-07-10.xml</keywordThesaurus>
     </keywordSet>
     <keywordSet>
-      <keyword>biodiversity</keyword>
       <keyword>hedgerows</keyword>
-      <keyword>Silvoarable</keyword>
-      <keyword>Silvopastoral</keyword>
+      <keyword>silvoarable</keyword>
+      <keyword>silvopastoral</keyword>
       <keyword>landscape</keyword>
+      <keyword>agroecology</keyword>
       <keyword>beetles</keyword>
       <keyword>spiders</keyword>
       <keyword>ants</keyword>
@@ -389,7 +397,7 @@
     </intellectualRights>
     <coverage>
       <geographicCoverage>
-        <geographicDescription>Flemish cereal fields</geographicDescription>
+        <geographicDescription>European cereal fields</geographicDescription>
         <boundingCoordinates>
           <westBoundingCoordinate>NA</westBoundingCoordinate>
           <eastBoundingCoordinate>NA</eastBoundingCoordinate>
@@ -523,7 +531,7 @@
         <para>Combining trees with crops or livestock on the same land has the potential to mitigate climate change. As a resilient agricultural practice, agroforestry (AF) can sequester carbon, preserve biodiversity and contribute to food security by diversifying agricultural production. The EU-funded DIGITAF project will promote AF systems. Specifically, it will co-develop digital tools tailored to the needs and concerns of AF target groups, including policy actors, practitioners and actors involved in the AF value chain. The project will implement six Living Labs in different countries to ensure an end-user-centred multi-actor approach. Bringing together 25 partners from 20 countries, DIGITAF will cover the entire AF value chain. It will contribute to farm sustainability, climate change mitigation, biodiversity preservation and soil conservation.</para>
       </abstract>
       <funding>
-        <para>Grant	agreement	no. 101059794, co-funded	by	the	European	Commission and the	European	Research	Agency,	within	the	Horizon	Europe	programme</para>
+        <para>Grant agreement no. 101059794, co-funded by the European Commission and the European Research Agency, within the Horizon Europe programme</para>
       </funding>
       <studyAreaDescription>
         <descriptor citableClassificationSystem="false" name="generic">
