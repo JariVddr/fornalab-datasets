@@ -18,12 +18,10 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = TRUE)
 Load libraries:
 
 ```{r message = FALSE}
-library(readxl)
 library(here)
 library(dplyr)
-library(here)
-library(digest)        
 library(EML)
+library(rcol)
 ```
 
 # Read source data
@@ -45,25 +43,13 @@ library(EML)
 
 ```{r}
 # Define the directory containing the data files
-directory <- here::here("datasets", "digitaf_snapshot", "data")
+directory <- here::here("datasets", "digitaf_flanders", "data")
 
 pitfalls_raw <- read.csv(here::here(directory, "raw", "Obs.Pitfalls.csv"))
 transects_raw <- read.csv(here::here(directory, "raw", "Obs.Transects.csv"))
 quadrats_raw <- read.csv(here::here(directory, "raw", "Obs.Plants.csv"))
-pantraps_raw <- read.csv(here::here(directory, "raw", "Obs.Pantraps.csv"))
-ledbuckets_raw <- read.csv(here::here(directory, "raw", "Obs.Led buckets.csv"))
-audiomoth_other_raw <- read.csv(here::here(directory, "raw", "Obs.AudioMoths-other.csv")) 
-audiomoth_birds_raw <- read.csv(here::here(directory, "raw", "Obs.AudioMoths-birds_Speclist.csv")) %>% mutate(number = 1)
-audiomoth_bats_raw <- read.csv(here::here(directory, "raw", "Obs.AudioMoths-bats_Speclist.csv")) %>% mutate(number = 1)
-
-pitfalls_raw
-transects_raw
-quadrats_raw
-pantraps_raw
-ledbuckets_raw
-audiomoth_other_raw
-audiomoth_birds_raw
-audiomoth_bats_raw
+audiomoth_birds_raw <- read.csv(here::here(directory, "raw", "Obs.AudioMoths-birds.csv"))
+audiomoth_bats_raw <- read.csv(here::here(directory, "raw", "Obs.AudioMoths-bats.csv"))
 ```
 
 # Prepare dataset
@@ -72,34 +58,38 @@ audiomoth_bats_raw
 
 ```{r}
 selected_variables <- c(
-  "latname", "country", "Loc", "Type", "lat", "lng", "Method", "date", "Det", "Stage", "Sex",
-  "Family", "Order", "Spec_group", "number", "id", "Method_txt"
+  "Spec", "Loc", "Type", "lat", "lng", "Method", "date", "Det", "Stage", "Sex",
+  "Family", "Order", "Spec_group", "Sampletime", "Number", "occurrenceID", "Method_txt"
 )
   
 pitfalls <-
   pitfalls_raw |>
   dplyr::mutate(
     Method = "pitfall", 
-    Method_txt = "pitfall"
+    Method_txt = "pitfall", 
+    Sampletime = dplyr::if_else(Trapnr == 1, "trap1", "trap2")
   ) |>
   dplyr::select(selected_variables)
 
 transects <-
   transects_raw |>
   dplyr::mutate(
-    Method_txt = "transect"
+    Method_txt = "transect", 
+    Sampletime = dplyr::if_else(Sampletime == 1, "spring", "september")
   ) |>
   dplyr::select(selected_variables)
 
 quadrats <-
   quadrats_raw |>
   dplyr::mutate(Method_txt = "quadrat") |>
+  dplyr::mutate(Sampletime = "") |>
   dplyr::select(selected_variables)
 
 audiomoth_birds <-
   audiomoth_birds_raw |>
   dplyr::mutate(
     Method_txt = "audiomoth",
+    Sampletime = "",
     Number = NA # Only presence-absence data
     ) |>
   dplyr::select(selected_variables)
@@ -108,6 +98,7 @@ audiomoth_bats <-
   audiomoth_bats_raw |>
   dplyr::mutate(
     Method_txt = "audiomoth",
+    Sampletime = "",
     Number =  NA # Only presence-absence data
   ) |>
   dplyr::select(selected_variables)
@@ -126,6 +117,23 @@ my_data <- dplyr::bind_rows(pitfalls, transects, quadrats, audiomoth_birds, audi
   )
 my_data
 ```
+## Clean scientific names
+
+```{r}
+my_data <-
+  my_data |>
+  dplyr::mutate(
+    # remove " indet." from names
+    Spec = gsub(" indet\\.$", "", Spec),
+    # Remove "spec." from names
+    Spec = gsub(" spec\\.$", "", Spec),
+    # replace Schedonorus arundinaceus (no match on GBIF)
+    Spec = dplyr::case_when(
+      Spec == "Schedonorus arundinaceus" ~ "Schedonorus arundinaceus subsp. arundinaceus",
+      TRUE ~ Spec
+    )
+  )
+```
 
 # Prepare metadata
 
@@ -135,7 +143,7 @@ title <- "DIGITAF - Agrobiodiversity occurrences in and around tree row bordered
 abstract <- c(
   "DIGITAF - Agrobiodiversity occurrences in and around tree row bordered cereal fields in Flanders, Belgium is a sampling event dataset published by Ghent University. It contains information on an exhaustive sampling event in 64 Flemish plots across 27 cereal fields. At each field, a plot was established in a bordering tree row (tree), in a treeless field margin (crtl) and in 10 fields we had the permission to sample in the field (crop). Fields were selected along a gradient of landscape composition across the available Flemish palette of landscapes. The dataset includes information on a biodiversity balance sampled as a snapshot with high taxonomic resolution. Mentioned groups were identified by any of our co-authors (unless otherwise indicated) to high taxonomic resolution (generally species level). Methods applied incorporated (i) 2 pitfall traps (14 days, Ø 9cm, d 11cm, autoantifreeze dilution, June) for beetles (Histeridae, Carabidae, Staphylinidae), spiders, ants, isopods, millipedes, centipedes and harvestmen, (ii) a transect walk (50m, 15', May-June & September) along the plot for lepidoptera, bees, wasps, flies and pollinating beetles, (iii) a vegetation quadrat of 10m² (2x5 or 1x10, depending on margin width, May-June) for plants and (iv) AudioMoth deployment between 05:15 CET-10:00 CET, 19:30-22:00 CET and 22:30-02:00 CET (48h, 1' per 15', 0-96 kHz, May-June) for birds and bats. Audiofiles were processed with BTO acoustic pipeline and the BirdNET analyzer with manual verification afterwards. Bat and bird data are presented in presence (under one date, better resolution data can be requested), plant data in cover percentage and all other data in number of individuals caught. A metadata-file with parcel specifications will be published with the Zenodo-records of this dataset and can be requested through our contacts. With the same records, we will also publish the validated activity-based dataset for bats.",
 "We have released this dataset under a Creative Commons waiver. If you have any questions regarding this dataset, don't hesitate to contact us via the contact information provided in the metadata.",
-"This sampling took place in the framework of the DIGItal Tools to help AgroForestry (<a href=\"https://digitaf.eu/\">DigitAF</a>) project (grant	agreement	no. 101059794), co-funded	by	the	European	Commission and the	European	Research	Agency,	within	the	Horizon	Europe	programme. This dataset was published with technical support provided by the Research Institute for Nature and Forest (INBO). We thank Jef Hendrix for verifying some hoverfly specimens.")
+"This sampling took place in the framework of the DIGItal Tools to help AgroForestry (<ulink url='https://digitaf.eu/'>DigitAF</ulink>) project (grant	agreement	no. 101059794), co-funded	by	the	European	Commission and the	European	Research	Agency,	within	the	Horizon	Europe	programme. This dataset was published with technical support provided by the Research Institute for Nature and Forest (INBO). We thank Jef Hendrix for verifying some hoverfly specimens.")
 ```
 
 ```{r metadata}
@@ -217,7 +225,7 @@ creators <- list(   # If info not available: Add: NA_character_
     organization = "Forest & Nature Lab, Ghent University",
     first_name = "Astrid",
     last_name = "Van den Bossche",
-    orcid = NA_character_
+    orcid = "0000-0002-5070-3703"
   ),
   list(
     title = "Bob Vandendriessche",
@@ -249,7 +257,7 @@ creators <- list(   # If info not available: Add: NA_character_
   ),
   list(
     title = "Sanne Govaert",
-    email = "sanne.govaert@ugent.be",
+    email = "sanne.govaert@inbo.be",
     organization = "Research Institute for Nature and Forest",
     first_name = "Sanne",
     last_name = "Govaert",
@@ -257,6 +265,7 @@ creators <- list(   # If info not available: Add: NA_character_
   ),
   list(
     title = "Kris Verheyen",
+    email = "kris.verheyen@ugent.be",
     organization = "Forest & Nature Lab, Ghent University",
     first_name = "Kris",
     last_name = "Verheyen",
@@ -265,7 +274,7 @@ creators <- list(   # If info not available: Add: NA_character_
 )
 metadata_provider <- purrr::keep(creators, ~ .x$title %in% c("Jari Vandendriessche"))
 contact <- purrr::keep(creators, ~ .x$title %in% c("Jari Vandendriessche", "Sanne Govaert"))
-keywords <- c("biodiversity", "hedgerows", "agroforestry", "landscape", "beetles", "spiders", "ants", "lepidoptera", "bees", "wasps", "flies", "plants", "birds", "bats")
+keywords <- c("hedgerows", "agroforestry", "landscape", "beetles", "spiders", "ants", "lepidoptera", "bees", "wasps", "flies", "plants", "birds", "bats")
 begin_date <-  min(my_data$date)
 end_date <- max(my_data$date)
 geographic_description <- "Flemish cereal fields"
@@ -417,7 +426,7 @@ occurrence <-
       "bats" ~ "MachineObservation",
       "plants" ~ "HumanObservation",
       "lepidoptera" ~ "HumanObservation",
-      default = "materialSample"
+      default = "preservedSpecimen"
     ),
     occurrenceID = .data$occurrenceID, 
     organismQuantity = .data$Number, 
@@ -442,7 +451,7 @@ occurrence <-
       "Ad" ~ "adult",
       "Juv" ~ "juvenile"
       ),
-    occurrenceStatus = "present",
+    occurrenceStatus = "Detected",
     identifiedBy = .data$Det,
     identificationVerificationStatus = "verified by expert",
     scientificName = .data$Spec,
@@ -450,14 +459,13 @@ occurrence <-
       .data$Spec_group,
       "plants" ~ "Plantae",
       default = "Animalia"
-    ),
-    taxonRank = "species"
+    )
   ) |>
   dplyr::select(
     eventID, type, language, license, rightsHolder, datasetID, datasetName,
     basisOfRecord, occurrenceID, organismQuantity, organismQuantityType, sex,
     lifeStage, occurrenceStatus, identifiedBy, identificationVerificationStatus,
-    scientificName, kingdom, taxonRank
+    scientificName, kingdom
     )
 ```
 
@@ -485,32 +493,47 @@ length(unique(event$eventID)) == nrow(event)
 length(unique(occurrence$occurrenceID)) == nrow(occurrence)
 ```
 
-## Check species names with GBIF backbone
+## Check species names with Catalogue of Life
 
 * verbatim = the provided data
 
 ```{r}
-do_check <- FALSE
+col_check <-
+  occurrence |>
+  select(scientificName, kingdom) |>
+  dplyr::rename(
+    name = "scientificName"
+    ) |>
+  distinct() |>
+  rcol::col_match_checklist()
 
-if (do_check) {
-  gbif_check <-
-    occurrence |>
-    select(scientificName, taxonRank, kingdom) |>
-    dplyr::rename(rank = .data$taxonRank) |>
-    distinct() |>
-    rgbif::name_backbone_checklist()
-  
-  no_exact_match <- 
-    gbif_check |>
-    filter(matchType != "EXACT") |>
-      dplyr::select(
-        "verbatim_name", "scientificName", "matchType", "confidence",
-        "verbatim_rank", "rank",
-        "status", "acceptedUsageKey", "acceptedScientificName"
-      )
-  
-  no_exact_match
-}
+no_exact_match <-
+  col_check |>
+  filter(verbatim_name != name & match_type != "variant") |>
+  dplyr::select(
+    "verbatim_name", "name", "match_type", "rank", "status", "rank"
+  )
+
+no_exact_match
+col_match <- 
+  col_check |>
+  filter(verbatim_name == name | match_type == "variant")
+```
+
+## Add taxonRank
+
+```{r}
+occurrence <-
+  occurrence |>
+  dplyr::left_join(
+    col_match |>
+      dplyr::select(verbatim_name, rank) |>
+      dplyr::rename(
+        scientificName = "verbatim_name",
+        taxonRank = "rank"
+        ),
+    by = "scientificName"
+  )
 ```
 
 # Create metadata (EML)
