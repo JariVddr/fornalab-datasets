@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:stmml="http://www.xml-cml.org/schema/stmml-1.2" packageId="c786cabe-ac50-49dd-bb91-5ca429aee691" system="uuid" xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0 https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd">
+<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:stmml="http://www.xml-cml.org/schema/stmml-1.2" packageId="8e588bb7-31b2-4c0a-b509-83980b22615b" system="uuid" xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0 https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd">
   <dataset>
     <shortName>DIGITAF_FLANDERS</shortName>
     <title>DIGITAF - Agrobiodiversity occurrences in and around tree row bordered cereal fields in Flanders, Belgium</title>
@@ -78,6 +78,7 @@
         <surName>Van den Bossche</surName>
       </individualName>
       <organizationName>Forest &amp; Nature Lab, Ghent University</organizationName>
+      <userId directory="https://orcid.org/">0000-0002-5070-3703</userId>
     </creator>
     <creator>
       <individualName>
@@ -113,7 +114,7 @@
         <surName>Govaert</surName>
       </individualName>
       <organizationName>Research Institute for Nature and Forest</organizationName>
-      <electronicMailAddress>sanne.govaert@ugent.be</electronicMailAddress>
+      <electronicMailAddress>sanne.govaert@inbo.be</electronicMailAddress>
       <userId directory="https://orcid.org/">0000-0002-8939-1305</userId>
     </creator>
     <creator>
@@ -122,6 +123,7 @@
         <surName>Verheyen</surName>
       </individualName>
       <organizationName>Forest &amp; Nature Lab, Ghent University</organizationName>
+      <electronicMailAddress>kris.verheyen@ugent.be</electronicMailAddress>
       <userId directory="https://orcid.org/">0000-0002-2067-9108</userId>
     </creator>
     <metadataProvider>
@@ -136,14 +138,13 @@
     <abstract>
       <para>DIGITAF - Agrobiodiversity occurrences in and around tree row bordered cereal fields in Flanders, Belgium is a sampling event dataset published by Ghent University. It contains information on an exhaustive sampling event in 64 Flemish plots across 27 cereal fields. At each field, a plot was established in a bordering tree row (tree), in a treeless field margin (crtl) and in 10 fields we had the permission to sample in the field (crop). Fields were selected along a gradient of landscape composition across the available Flemish palette of landscapes. The dataset includes information on a biodiversity balance sampled as a snapshot with high taxonomic resolution. Mentioned groups were identified by any of our co-authors (unless otherwise indicated) to high taxonomic resolution (generally species level). Methods applied incorporated (i) 2 pitfall traps (14 days, Ø 9cm, d 11cm, autoantifreeze dilution, June) for beetles (Histeridae, Carabidae, Staphylinidae), spiders, ants, isopods, millipedes, centipedes and harvestmen, (ii) a transect walk (50m, 15', May-June &amp; September) along the plot for lepidoptera, bees, wasps, flies and pollinating beetles, (iii) a vegetation quadrat of 10m² (2x5 or 1x10, depending on margin width, May-June) for plants and (iv) AudioMoth deployment between 05:15 CET-10:00 CET, 19:30-22:00 CET and 22:30-02:00 CET (48h, 1' per 15', 0-96 kHz, May-June) for birds and bats. Audiofiles were processed with BTO acoustic pipeline and the BirdNET analyzer with manual verification afterwards. Bat and bird data are presented in presence (under one date, better resolution data can be requested), plant data in cover percentage and all other data in number of individuals caught. A metadata-file with parcel specifications will be published with the Zenodo-records of this dataset and can be requested through our contacts. With the same records, we will also publish the validated activity-based dataset for bats.</para>
       <para>We have released this dataset under a Creative Commons waiver. If you have any questions regarding this dataset, don't hesitate to contact us via the contact information provided in the metadata.</para>
-      <para>This sampling took place in the framework of the DIGItal Tools to help AgroForestry (&lt;a href="https://digitaf.eu/"&gt;DigitAF&lt;/a&gt;) project (grant	agreement	no. 101059794), co-funded	by	the	European	Commission and the	European	Research	Agency,	within	the	Horizon	Europe	programme. This dataset was published with technical support provided by the Research Institute for Nature and Forest (INBO). We thank Jef Hendrix for verifying some hoverfly specimens.</para>
+      <para>This sampling took place in the framework of the DIGItal Tools to help AgroForestry (&lt;ulink url='https://digitaf.eu/'&gt;DigitAF&lt;/ulink&gt;) project (grant	agreement	no. 101059794), co-funded	by	the	European	Commission and the	European	Research	Agency,	within	the	Horizon	Europe	programme. This dataset was published with technical support provided by the Research Institute for Nature and Forest (INBO). We thank Jef Hendrix for verifying some hoverfly specimens.</para>
     </abstract>
     <keywordSet>
       <keyword>Samplingevent</keyword>
       <keywordThesaurus>GBIF Dataset Type Vocabulary: http://rs.gbif.org/vocabulary/gbif/dataset_type_2015-07-10.xml</keywordThesaurus>
     </keywordSet>
     <keywordSet>
-      <keyword>biodiversity</keyword>
       <keyword>hedgerows</keyword>
       <keyword>agroforestry</keyword>
       <keyword>landscape</keyword>
@@ -259,7 +260,7 @@
         <surName>Govaert</surName>
       </individualName>
       <organizationName>Research Institute for Nature and Forest</organizationName>
-      <electronicMailAddress>sanne.govaert@ugent.be</electronicMailAddress>
+      <electronicMailAddress>sanne.govaert@inbo.be</electronicMailAddress>
       <userId directory="https://orcid.org/">0000-0002-8939-1305</userId>
     </contact>
     <project>
@@ -279,7 +280,6 @@
           <surName>De Frenne</surName>
         </individualName>
         <organizationName>Forest &amp; Nature Lab, Ghent University</organizationName>
-        <electronicMailAddress>pieter.defrenne@ugent.be</electronicMailAddress>
         <userId directory="https://orcid.org/">0000-0002-8613-0943</userId>
       </personnel>
       <personnel>
@@ -324,7 +324,6 @@ How?
   <additionalMetadata>
     <metadata>
       <gbif>
-        <bibliography/>
         <hierarchyLevel>dataset</hierarchyLevel>
         <resourceLogoUrl>https://digitaf.eu/wp-content/uploads/2022/10/logoDigitAF_HR.png</resourceLogoUrl>
       </gbif>
